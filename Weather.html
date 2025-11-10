@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WeatherNow - Weather Forecast App</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-sky-400 to-indigo-600 text-white font-sans p-6">
+
+  <h1 class="text-4xl font-bold mb-6 drop-shadow-lg">🌤️ WeatherNow</h1>
+
+  <!-- Input Section -->
+  <div class="bg-white/20 backdrop-blur-md p-6 rounded-2xl shadow-xl w-full max-w-md text-center">
+    <input id="cityInput" type="text" placeholder="Enter city name"
+      class="w-full p-3 rounded-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-yellow-300" />
+    <button onclick="getWeather()"
+      class="mt-4 bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-semibold px-6 py-2 rounded-lg transition">Check Weather</button>
+  </div>
+
+  <!-- Weather Display -->
+  <div id="weatherCard" class="hidden mt-8 bg-white/20 backdrop-blur-lg p-6 rounded-2xl shadow-xl text-center w-full max-w-md">
+    <h2 id="cityName" class="text-2xl font-semibold mb-2"></h2>
+    <p id="temperature" class="text-5xl font-bold mb-2"></p>
+    <p id="condition" class="text-lg"></p>
+  </div>
+
+  <script>
+    // Mock weather data
+    const weatherData = [
+      { city: "Chennai", temp: 32, condition: "Sunny ☀️" },
+      { city: "Delhi", temp: 28, condition: "Cloudy ⛅" },
+      { city: "Mumbai", temp: 30, condition: "Humid 🌦️" },
+      { city: "Kolkata", temp: 27, condition: "Rainy 🌧️" },
+      { city: "Coimbatore", temp: 25, condition: "Cool 🌤️" }
+    ];
+
+    function getWeather() {
+      const cityInput = document.getElementById("cityInput").value.trim();
+      const weatherCard = document.getElementById("weatherCard");
+      const cityName = document.getElementById("cityName");
+      const temperature = document.getElementById("temperature");
+      const condition = document.getElementById("condition");
+
+      const cityWeather = weatherData.find(
+        data => data.city.toLowerCase() === cityInput.toLowerCase()
+      );
+
+      if (cityWeather) {
+        cityName.textContent = cityWeather.city;
+        temperature.textContent = cityWeather.temp + "°C";
+        condition.textContent = cityWeather.condition;
+        weatherCard.classList.remove("hidden");
+      } else {
+        cityName.textContent = "City Not Found";
+        temperature.textContent = "—";
+        condition.textContent = "Please try again.";
+        weatherCard.classList.remove("hidden");
+      }
+    }
+  </script>
+</body>
+</html>
